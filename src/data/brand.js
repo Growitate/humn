@@ -33,7 +33,11 @@ export const BRAND = {
    * Leave href empty ('') until an official profile URL is confirmed — icons without a URL stay hidden.
    */
   socials: [
-    { name: 'Instagram', handle: '@humn.wear', href: '' },
+    {
+      name: 'Instagram',
+      handle: '@humnlabel',
+      href: 'https://www.instagram.com/humnlabel?avpt=MXN6ajcxOGM5bW12ZA%3D%3D&utm_source=qr',
+    },
     { name: 'X / Twitter', handle: '@humnwear', href: '' },
     { name: 'YouTube', handle: 'HUMN Stories', href: '' },
     { name: 'Pinterest', handle: 'HUMN Editorial', href: '' },

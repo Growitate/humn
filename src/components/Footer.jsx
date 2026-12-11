@@ -54,8 +54,8 @@ export default function Footer() {
               />
             </Link>
             <p className="max-w-sm text-sm leading-relaxed text-pure-white/75">
-              Message-driven graphic T-shirts founded by {BRAND.owner} to spread humanity,
-              kindness, and equality among the youth—with honest pricing and quality you can feel.
+              Message-driven graphic T-shirts created to spread humanity, kindness, empathy,
+              and equality—with honest pricing and quality you can feel.
             </p>
             {officialSocials.length > 0 && (
               <div className="flex flex-wrap gap-2 pt-2">
@@ -140,7 +140,7 @@ export default function Footer() {
         {/* Bottom Copyright, Credit & Active Payment Badges */}
         <div className="mt-12 flex flex-col gap-4 border-t border-pure-white/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xs text-pure-white/60">
-            © {year} {BRAND.name} by {BRAND.owner}. All rights reserved. Made in India.
+            © {year} {BRAND.name}. All rights reserved. Made in India.
           </p>
 
           <div className="flex flex-wrap items-center gap-4">

@@ -39,10 +39,10 @@ export default function ProductCard({
     <article
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className={`group relative flex h-full w-full flex-col rounded-2xl border border-hairline bg-pure-white p-2.5 transition-all duration-300 ease-out hover:-translate-y-1 hover:border-ink-black/20 hover:shadow-[0_14px_34px_rgba(14,14,14,0.06)] sm:p-3.5 ${className}`}
+      className={`group relative flex h-full w-full flex-col overflow-hidden rounded-2xl border border-hairline bg-pure-white transition-all duration-300 ease-out hover:-translate-y-1 hover:border-ink-black/20 hover:shadow-[0_18px_40px_rgba(14,14,14,0.08)] ${className}`}
     >
-      {/* Rounded Studio Image Box */}
-      <div className="relative aspect-[4/5] w-full shrink-0 overflow-hidden rounded-xl border border-hairline bg-ivory">
+      {/* Full-Bleed Editorial Image Container */}
+      <div className="relative aspect-[4/5] w-full shrink-0 overflow-hidden border-b border-hairline bg-ivory">
         <Link
           to={productUrl}
           aria-label={`View ${product.name}`}
@@ -82,7 +82,7 @@ export default function ProductCard({
           {/* Subtle View Details Pill on Desktop Hover */}
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute bottom-2.5 left-1/2 hidden -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full border border-hairline bg-pure-white/95 px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.1em] text-ink-black opacity-0 shadow-sm transition-all duration-200 group-hover:opacity-100 sm:inline-flex"
+            className="pointer-events-none absolute bottom-3 left-1/2 hidden -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full border border-hairline bg-pure-white/90 px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.1em] text-ink-black opacity-0 shadow-sm backdrop-blur-md transition-all duration-200 group-hover:opacity-100 sm:inline-flex"
           >
             <Eye className="h-3.5 w-3.5" strokeWidth={1.75} />
             <span>View Details</span>
@@ -91,7 +91,7 @@ export default function ProductCard({
       </div>
 
       {/* Product Info — flex-1 pushes bottom controls into strict row alignment */}
-      <div className="mt-3 flex flex-1 flex-col justify-between px-0.5 sm:mt-3.5">
+      <div className="flex flex-1 flex-col justify-between p-3 sm:p-4">
         <div className="min-w-0">
           <Link to={productUrl} className="block w-full text-left">
             <h3 className="break-words font-display text-[13px] font-semibold leading-snug tracking-tight text-ink-black transition-colors group-hover:text-stone-accessible sm:text-base">

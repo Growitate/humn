@@ -9,13 +9,14 @@
 import humnLogoDark from './images/humn-logo-dark.png';
 import humnLogoLight from './images/humn-logo-light.png';
 import heroModels from './images/hero-models.webp';
+import heroModelsMobile from './images/hero-models-mobile.webp';
 import aboutStory from './images/about-story.webp';
 import founderKiranjot from './images/founder-kiranjot.webp';
 
-import collectionKindness from './images/collection-kindness.webp';
-import collectionEquality from './images/collection-equality.webp';
-import collectionHumanity from './images/collection-humanity.webp';
-import collectionAwareness from './images/collection-awareness.webp';
+import collectionKindness from './images/collection-kindness-mobile.webp';
+import collectionEquality from './images/collection-equality-mobile.webp';
+import collectionHumanity from './images/collection-humanity-mobile.webp';
+import collectionAwareness from './images/collection-awareness-mobile.webp';
 
 import ugc1 from './images/ugc-1.webp';
 import ugc2 from './images/ugc-2.webp';
@@ -53,21 +54,24 @@ export const MEDIA = {
   logo: {
     dark: humnLogoDark,
     light: humnLogoLight,
-    width: 898,
-    height: 271,
+    width: 1000,
+    height: 305,
     alt: 'HUMN — Wear what you believe in.',
   },
   hero: {
     src: heroModels,
+    mobileSrc: heroModelsMobile,
     width: 1152,
     height: 864,
+    mobileWidth: 756,
+    mobileHeight: 1344,
     alt: 'Three models standing together against a warm textured plaster wall wearing HUMN graphic tees — Kind, Insaan ban ja., and HUMN',
   },
   aboutStory: {
     src: aboutStory,
     width: 1200,
     height: 900,
-    alt: 'Minimalist neutral apparel rack in warm beige, ecru, and earth tones inside a sunlit studio',
+    alt: 'Sunlit HUMN apparel studio with garment rack, fabric rolls, sewing machine, and pinboard reading HUMN — Made for Humanity',
   },
   founder: {
     src: founderKiranjot,
@@ -84,27 +88,27 @@ export const MEDIA = {
   collections: {
     Kindness: {
       src: collectionKindness,
-      width: 800,
+      width: 750,
       height: 1000,
-      alt: 'Abstract warm sand and cool stone horizon gradient photograph representing Kindness',
+      alt: 'HUMN cream oversized graphic T-shirt with Kind front print and not weak. back print representing the Kindness collection',
     },
     Equality: {
       src: collectionEquality,
-      width: 800,
+      width: 750,
       height: 1000,
-      alt: 'Minimalist white interlocking abstract sculptural geometry representing Equality',
+      alt: 'HUMN deep navy graphic T-shirt with stacked HUMN front print and Humanity Over Religion heart back print representing the Equality collection',
     },
     Humanity: {
       src: collectionHumanity,
-      width: 800,
+      width: 750,
       height: 1000,
-      alt: 'Moody monochrome dark stone abstract texture representing Humanity',
+      alt: 'HUMN washed espresso brown graphic T-shirt front and back with Protect All line art representing the Humanity collection',
     },
     Awareness: {
       src: collectionAwareness,
-      width: 800,
+      width: 750,
       height: 1000,
-      alt: 'Bold monochrome minimalist architectural angles against sky representing Awareness',
+      alt: 'HUMN washed charcoal graphic T-shirt with Nice. mask front print and Sometimes it is just a mask back print representing the Awareness collection',
     },
   },
   ugc: [

@@ -204,7 +204,7 @@ export default function ContactPage() {
                       Send Us a Message
                     </h2>
                     <p className="mt-1 text-sm text-stone-accessible">
-                      Fill in your details below and Kiranjot&apos;s team will get back to you.
+                      Fill in your details below and the HUMN team will get back to you.
                     </p>
                   </div>
 
@@ -443,7 +443,11 @@ export default function ContactPage() {
                 <h2 className="mt-2 font-display text-lg font-bold uppercase text-ink-black">
                   Connect on Social
                 </h2>
-                <div className="mt-4 grid grid-cols-2 gap-2.5">
+                <div
+                  className={`mt-4 grid gap-2.5 ${
+                    officialSocials.length === 1 ? 'grid-cols-1' : 'grid-cols-2'
+                  }`}
+                >
                   {officialSocials.map((soc) => (
                     <a
                       key={soc.name}
@@ -452,7 +456,10 @@ export default function ContactPage() {
                       rel="noopener noreferrer"
                       className="flex min-h-[44px] items-center justify-between rounded-2xl border border-hairline bg-pure-white px-4 text-xs font-medium text-ink-black transition-colors hover:border-ink-black"
                     >
-                      <span>{soc.name}</span>
+                      <span>
+                        {soc.name}
+                        {soc.handle ? ` (${soc.handle})` : ''}
+                      </span>
                       <ArrowUpRight className="h-3.5 w-3.5 text-stone-accessible" />
                     </a>
                   ))}

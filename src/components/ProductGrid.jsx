@@ -14,10 +14,10 @@ export function ProductGridSkeleton({ count = 8 }) {
       {Array.from({ length: count }).map((_, idx) => (
         <div
           key={idx}
-          className="animate-pulse rounded-2xl border border-hairline bg-pure-white p-3 sm:p-3.5"
+          className="animate-pulse overflow-hidden rounded-2xl border border-hairline bg-pure-white"
         >
-          <div className="aspect-[4/5] w-full rounded-xl bg-ivory" />
-          <div className="mt-3.5 space-y-2.5 px-0.5">
+          <div className="aspect-[4/5] w-full border-b border-hairline bg-ivory" />
+          <div className="space-y-2.5 p-3 sm:p-4">
             <div className="h-4 w-3/4 rounded-full bg-ivory" />
             <div className="h-3 w-1/2 rounded-full bg-ivory" />
             <div className="h-4 w-1/3 rounded-full bg-sand/60" />

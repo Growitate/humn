@@ -2,8 +2,6 @@ import { useRef, useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 import {
-  ChevronLeft,
-  ChevronRight,
   ArrowRight,
   ArrowUpRight,
   Tag,
@@ -16,7 +14,6 @@ import { PRODUCTS, COLLECTIONS } from '../data/products';
 import { COLLECTION_TILES, WHY_HUMN_BENEFITS } from '../data/content';
 import { MEDIA } from '../assets/media';
 import PageMeta from '../components/PageMeta';
-import ProductCard from '../components/ProductCard';
 import ProductGrid from '../components/ProductGrid';
 import AbstractBackdrop from '../components/AbstractBackdrop';
 import { FadeUp, PageTransition } from '../components/MotionPrimitives';
@@ -28,11 +25,8 @@ const BENEFIT_ICONS = {
   refresh: RefreshCw,
 };
 
-const TINT_SEQUENCE = ['beige', 'grey', 'white'];
-
 export default function HomePage() {
   const heroRef = useRef(null);
-  const carouselRef = useRef(null);
   const prefersReduced = useReducedMotion();
   const [activeDropTab, setActiveDropTab] = useState('All');
 
@@ -42,19 +36,10 @@ export default function HomePage() {
   });
   const heroImageY = useTransform(scrollYProgress, [0, 1], ['0%', prefersReduced ? '0%' : '-6%']);
 
-  const featuredProducts = PRODUCTS.filter((p) => p.featured);
-
   const dropProducts = useMemo(() => {
     if (activeDropTab === 'All') return PRODUCTS.slice(0, 8);
     return PRODUCTS.filter((p) => p.collection === activeDropTab).slice(0, 8);
   }, [activeDropTab]);
-
-  const scrollCarousel = (direction) => {
-    const el = carouselRef.current;
-    if (!el) return;
-    const distance = Math.min(340, el.clientWidth * 0.8);
-    el.scrollBy({ left: direction * distance, behavior: 'smooth' });
-  };
 
   return (
     <PageTransition>
@@ -70,16 +55,23 @@ export default function HomePage() {
           className="relative overflow-hidden rounded-2xl border border-hairline bg-ink-black"
         >
           <div className="relative h-[560px] w-full sm:h-[640px] lg:h-[720px]">
-            <motion.img
+            <motion.div
               style={prefersReduced ? undefined : { y: heroImageY }}
-              src={MEDIA.hero.src}
-              alt={MEDIA.hero.alt}
-              width={MEDIA.hero.width}
-              height={MEDIA.hero.height}
-              fetchPriority="high"
-              decoding="async"
-              className="h-[108%] w-full object-cover object-top"
-            />
+              className="h-[108%] w-full"
+            >
+              <picture className="block h-full w-full">
+                <source media="(max-width: 639px)" srcSet={MEDIA.hero.mobileSrc} />
+                <img
+                  src={MEDIA.hero.src}
+                  alt={MEDIA.hero.alt}
+                  width={MEDIA.hero.width}
+                  height={MEDIA.hero.height}
+                  fetchPriority="high"
+                  decoding="async"
+                  className="h-full w-full object-cover object-top"
+                />
+              </picture>
+            </motion.div>
 
             {/* Bottom-weighted gradient scrim keeping faces bright while giving lower title crisp contrast */}
             <div
@@ -119,79 +111,23 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. FEATURED PRODUCTS CAROUSEL — Sand Section */}
-      <section
-        aria-labelledby="featured-heading"
-        className="relative overflow-hidden border-t border-hairline bg-sand py-12 lg:py-20"
-      >
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-          <FadeUp className="flex items-center justify-between gap-4">
-            <button
-              type="button"
-              onClick={() => scrollCarousel(-1)}
-              aria-label="Scroll featured tees left"
-              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-hairline bg-pure-white text-ink-black transition-colors hover:border-ink-black hover:bg-ivory"
-            >
-              <ChevronLeft className="h-5 w-5" strokeWidth={1.75} />
-            </button>
-
-            <div className="text-center">
-              <p className="label-micro text-sand-text">01 / Featured Drops</p>
-              <h2
-                id="featured-heading"
-                className="mt-1 font-display text-xl font-bold uppercase tracking-tight text-ink-black sm:text-2xl"
-              >
-                Bestselling Graphic Tees
-              </h2>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => scrollCarousel(1)}
-              aria-label="Scroll featured tees right"
-              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-hairline bg-pure-white text-ink-black transition-colors hover:border-ink-black hover:bg-ivory"
-            >
-              <ChevronRight className="h-5 w-5" strokeWidth={1.75} />
-            </button>
-          </FadeUp>
-
-          <div
-            ref={carouselRef}
-            className="no-scrollbar mt-6 flex items-stretch snap-x snap-mandatory gap-3.5 overflow-x-auto pb-4 sm:gap-5"
-          >
-            {featuredProducts.map((product, index) => (
-              <div
-                key={product.id}
-                className="flex w-[76vw] max-w-[290px] shrink-0 snap-start sm:w-[274px] lg:w-[282px]"
-              >
-                <ProductCard
-                  product={product}
-                  priorityImage={index < 4}
-                  tintOverride={TINT_SEQUENCE[index % TINT_SEQUENCE.length]}
-                />
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 4. PRODUCT-FIRST FULL COLLECTION PREVIEW — Ivory Section */}
+      {/* 2. PRODUCT-FIRST FULL COLLECTION PREVIEW — Sand Section */}
       <section
         aria-labelledby="drop-grid-heading"
-        className="relative overflow-hidden border-y border-hairline bg-ivory py-12 lg:py-20"
+        className="relative overflow-hidden border-y border-hairline bg-sand py-12 lg:py-20"
       >
         <AbstractBackdrop variant="light" />
         <div className="relative mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
           <FadeUp className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <p className="label-micro text-stone-accessible">02 / Shop The Drop</p>
+              <p className="label-micro text-sand-text">01 / Shop The Drop</p>
               <h2
                 id="drop-grid-heading"
                 className="text-section-fluid mt-1.5 font-bold uppercase text-ink-black"
               >
-                Statement Tees — Ready to Ship
+                The First Collection
               </h2>
-              <p className="mt-1.5 max-w-xl text-sm text-stone-accessible">
+              <p className="mt-1.5 max-w-xl text-sm text-sand-text">
                 Tap a tee to view details.
               </p>
             </div>
@@ -212,7 +148,7 @@ export default function HomePage() {
                     className={`inline-flex min-h-[40px] shrink-0 items-center rounded-full border px-4 text-xs font-medium uppercase tracking-[0.08em] transition-colors ${
                       active
                         ? 'border-ink-black bg-ink-black text-pure-white'
-                        : 'border-hairline bg-pure-white/90 text-ink-black hover:border-ink-black'
+                        : 'border-hairline bg-pure-white text-ink-black hover:border-ink-black'
                     }`}
                   >
                     {tab}
@@ -227,7 +163,7 @@ export default function HomePage() {
           </div>
 
           <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-hairline pt-6 sm:flex-row">
-            <p className="text-xs text-stone-accessible">
+            <p className="text-xs text-sand-text">
               Every price includes GST • Ships within 24–48 hrs • {BRAND.returnWindowDays}-Day Size Exchange
             </p>
             <Link
@@ -249,7 +185,7 @@ export default function HomePage() {
         <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
         <FadeUp className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="label-micro text-ivory">03 / Shop by Message</p>
+            <p className="label-micro text-ivory">02 / Shop by Message</p>
             <h2
               id="collections-heading"
               className="text-section-fluid mt-2 font-bold uppercase text-pure-white"
@@ -277,6 +213,10 @@ export default function HomePage() {
                   loading="lazy"
                   decoding="async"
                   className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06]"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-ink-black/80 via-ink-black/35 to-transparent"
                 />
                 {/* Abstract corner index */}
                 <span className="pointer-events-none absolute left-3.5 top-3.5 rounded-full border border-pure-white/30 bg-ink-black/35 px-2.5 py-1 font-mono text-[10px] tracking-[0.14em] text-pure-white backdrop-blur-xs">
@@ -311,7 +251,7 @@ export default function HomePage() {
         <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
           <FadeUp className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-2xl">
-              <p className="label-micro text-stone-accessible">04 / The HUMN Promise</p>
+              <p className="label-micro text-stone-accessible">03 / The HUMN Promise</p>
               <h2
                 id="why-humn-heading"
                 className="text-section-fluid mt-2 font-bold uppercase text-ink-black"

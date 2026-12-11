@@ -251,7 +251,7 @@ export const FAQS = [
     id: 'faq-returns',
     question: 'What is your Return & Exchange Policy?',
     answer:
-      'You can request a size exchange within 7 days of delivery for the same design in another available size (subject to stock and inspection), provided the tee is unused, unwashed, unworn, in original condition with original tags, labels, and packaging, along with your Order ID or proof of purchase. If the requested size is unavailable, we offer a refund or another mutually agreed solution. Refunds apply to approved returns of defective, damaged, or incorrect products (contact us within 48 hours of delivery with clear photos or an unboxing video; HUMN pays return shipping and processes approved refunds within about 5–7 business days). Returns are not accepted for change of mind if items are washed, worn, damaged by customer handling/washing, missing tags/packaging, or show signs of use—exclusions do not apply where consumer law requires a return or refund. To request, contact us via Email (hello@thehumn.in), Instagram (@humn.wear), or WhatsApp (+91 93115 10620) with your order number, reason, and photos.',
+      'You can request a size exchange within 7 days of delivery for the same design in another available size (subject to stock and inspection), provided the tee is unused, unwashed, unworn, in original condition with original tags, labels, and packaging, along with your Order ID or proof of purchase. If the requested size is unavailable, we offer a refund or another mutually agreed solution. Refunds apply to approved returns of defective, damaged, or incorrect products (contact us within 48 hours of delivery with clear photos or an unboxing video; HUMN pays return shipping and processes approved refunds within about 5–7 business days). Returns are not accepted for change of mind if items are washed, worn, damaged by customer handling/washing, missing tags/packaging, or show signs of use—exclusions do not apply where consumer law requires a return or refund. To request, contact us via Email (hello@thehumn.in), Instagram (@humnlabel), or WhatsApp (+91 93115 10620) with your order number, reason, and photos.',
   },
 ];
 
@@ -322,7 +322,7 @@ export const REFUND_POLICY_CONTENT = {
       ],
       bullets: [
         'Email: hello@thehumn.in',
-        'Instagram: @humn.wear',
+        'Instagram: @humnlabel',
         'WhatsApp: +91 93115 10620',
       ],
     },
